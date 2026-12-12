@@ -1,4 +1,4 @@
-version: '3.8'
+#version: '3.8'
 services:
   postgres:
     image: postgres:latest
@@ -12,7 +12,7 @@ services:
       - mynetwork
 
   backend:
-    build: 
+    build:
       context: ./backend
       dockerfile: Dockerfile
     volumes:
@@ -27,7 +27,7 @@ services:
       - mynetwork
 
   frontend:
-    build: 
+    build:
       context: ./frontend
       dockerfile: Dockerfile
     volumes:

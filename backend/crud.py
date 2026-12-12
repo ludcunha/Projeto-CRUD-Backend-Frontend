@@ -27,6 +27,8 @@ def create_product(db: Session, product: ProductCreate):
 # deletar where id=1
 def delete_product(db: Session, product_id: int):
     db_product = db.query(ProductModel).filter(ProductModel.id == product_id).first()
+    if db_product is None:
+        return None
     db.delete(db_product)
     db.commit()
     return db_product
@@ -50,4 +52,5 @@ def update_product(db: Session, product_id: int, product: ProductUpdate):
         db_product.email_fornecedor = product.email_fornecedor
 
     db.commit()
+    db.refresh(db_product)
     return db_product
